@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 //敵のパラメータ。
@@ -19,6 +20,16 @@ public class EnemyData : ScriptableObject
     //Playerの手前で止まる距離。0だとPlayerに重なるまで近づく。
     [SerializeField] float m_stopDistance = 3f;
 
+    [Header("サウンド")]
+    //撃つときのSE
+    [SerializeField] AudioClip m_fireClip;
+    //ダメージを受けたが倒れなかった時のSE。
+    [SerializeField] AudioClip m_hitClip;
+    //倒されたときのSE。
+    [SerializeField] AudioClip m_destroyClip;
+    //SEの音量。
+    [SerializeField, Range(0f, 1f)] float m_seVolume = 1f;
+
     /*外部から読み取るためのプロパティ*/
     public int MaxHealth => m_maxHealth;
     public float FireIntervalSeconds => m_fireIntervalSeconds;
@@ -27,5 +38,9 @@ public class EnemyData : ScriptableObject
     public float MoveSpeed => m_moveSpeed;
     public float FireRange => m_fireRange;
     public float StopDistance => m_stopDistance;
+    public AudioClip FireClip => m_fireClip;
+    public AudioClip HitClip => m_hitClip;
+    public AudioClip DestroyClip => m_destroyClip;
+    public float SeVolume => m_seVolume;
 }
 

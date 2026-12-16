@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 //シーン内の敵の生存数を管理する。
-public class EnemyManager: MonoBehaviour
+public class EnemyManager : MonoBehaviour
 {
     //全ての敵が倒された時に通知されるイベント。
     public event Action AllEnemiesDefeated;
@@ -16,19 +16,23 @@ public class EnemyManager: MonoBehaviour
         m_aliveEnemyCount = FindObjectsByType<EnemyBase>(FindObjectsSortMode.None).Length;
     }
 
+    void OnEnable()
+    {
+        EnemyBase.Died += HandleEnemyDied;
+    }
     //無効・破棄されたときに受け取りをやめる。
     void OnDisable()
     {
         EnemyBase.Died -= HandleEnemyDied;
     }
-     
+
     //敵が1体倒されるたびに呼ばれる。
     void HandleEnemyDied(EnemyBase defeatedEnemy)
     {
         m_aliveEnemyCount--;
 
         //全滅したら通知する。
-        if(m_aliveEnemyCount<=0)
+        if (m_aliveEnemyCount <= 0)
         {
             AllEnemiesDefeated?.Invoke();
         }
